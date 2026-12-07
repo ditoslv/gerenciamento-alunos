@@ -17,10 +17,6 @@ public class UsuarioRepositoryTest {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    // Cada teste usa e-mail e login unicos (UUID): o banco em memoria e
-    // compartilhado entre as classes de teste, entao nada aqui depende de
-    // ordem de execucao nem de limpeza de tabela.
-
     private static String emailUnico() {
         return UUID.randomUUID() + "@teste.com";
     }
@@ -45,7 +41,6 @@ public class UsuarioRepositoryTest {
         Assert.assertEquals(email, encontrado.getEmail());
         Assert.assertEquals(salvo.getUser(), encontrado.getUser());
 
-        // outro e-mail unico, que nunca foi cadastrado
         String emailInexistente = emailUnico();
         Assert.assertNull(this.usuarioRepository.findByEmail(emailInexistente));
     }

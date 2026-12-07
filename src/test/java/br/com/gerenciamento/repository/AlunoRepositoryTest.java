@@ -26,9 +26,6 @@ public class AlunoRepositoryTest {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    // O banco em memoria e compartilhado entre as classes de teste. Zerar a
-    // tabela antes e depois de cada teste permite afirmar o conteudo exato
-    // das consultas, sem depender do que outras classes deixaram gravado.
     private void limparTabelaAluno() {
         this.jdbcTemplate.execute("TRUNCATE TABLE aluno RESTART IDENTITY AND COMMIT NO CHECK");
     }

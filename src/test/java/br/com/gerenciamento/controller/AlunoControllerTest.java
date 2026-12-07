@@ -43,12 +43,6 @@ public class AlunoControllerTest {
 
     private MockMvc mockMvc;
 
-    // Testes de integracao: requisicao HTTP simulada (MockMvc) passando por
-    // controller, service, repository e banco reais. O MockMvc e montado a
-    // partir do mesmo contexto das demais classes de teste, sem criar um
-    // segundo contexto Spring. A tabela de alunos e zerada antes e depois de
-    // cada teste para que as consultas tenham resultado exato.
-
     @Before
     public void antesDeCadaTeste() {
         this.mockMvc = MockMvcBuilders.webAppContextSetup(this.webApplicationContext).build();

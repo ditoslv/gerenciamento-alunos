@@ -49,16 +49,6 @@ public class AlunoServiceTest {
             this.serviceAluno.save(aluno);});
     }
 
-    // ---------------------------------------------------------------
-    // Fixture adicionada (A9)
-    // O banco e em memoria e compartilhado entre as classes de teste.
-    // Os testes originais dependem do estado da tabela: salvarSemNome
-    // so lanca ConstraintViolationException se NAO existir aluno de id 1
-    // (senao o save vira um update e a falha sai embrulhada em
-    // TransactionSystemException), e getById so passa se o primeiro
-    // insert receber o id 1. Zerar a tabela e o contador de id antes e
-    // depois de cada teste torna o resultado independente da ordem.
-    // ---------------------------------------------------------------
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
@@ -77,9 +67,6 @@ public class AlunoServiceTest {
         limparTabelaAluno();
     }
 
-    // ---------------------------------------------------------------
-    // Testes unitarios adicionados (A9)
-    // ---------------------------------------------------------------
 
     private static String nomeUnico(String prefixo) {
         return prefixo + " " + Long.toString(System.nanoTime(), 36);

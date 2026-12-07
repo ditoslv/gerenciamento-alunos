@@ -22,9 +22,6 @@ public class UsuarioServiceTest {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    // Cada teste usa e-mail e login unicos (UUID): o banco em memoria e
-    // compartilhado entre as classes de teste, entao nada aqui depende de
-    // ordem de execucao nem de limpeza de tabela.
 
     private static String emailUnico() {
         return UUID.randomUUID() + "@teste.com";
@@ -50,7 +47,6 @@ public class UsuarioServiceTest {
         });
 
         Assert.assertTrue(excecao.getMessage().contains(email));
-        // o segundo cadastro nao foi gravado: o e-mail continua pertencendo ao primeiro usuario
         Usuario noBanco = this.usuarioRepository.findByEmail(email);
         Assert.assertEquals(primeiro.getUser(), noBanco.getUser());
     }

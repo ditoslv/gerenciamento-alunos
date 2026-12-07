@@ -42,10 +42,6 @@ public class UsuarioControllerTest {
 
     private MockMvc mockMvc;
 
-    // Testes de integracao: requisicao HTTP simulada (MockMvc) passando por
-    // controller, service, repository e banco reais. Cada teste usa e-mail e
-    // login unicos (UUID), entao nao depende de ordem nem de limpeza de tabela.
-
     @Before
     public void antesDeCadaTeste() {
         this.mockMvc = MockMvcBuilders.webAppContextSetup(this.webApplicationContext).build();
@@ -75,8 +71,6 @@ public class UsuarioControllerTest {
         Usuario cadastrado = this.usuarioRepository.findByEmail(email);
         Assert.assertNotNull(cadastrado);
         Assert.assertEquals(login, cadastrado.getUser());
-        // Somente o ServiceUsuario aplica o MD5 na senha (o controller nao faz isso):
-        // o hash gravado comprova que o cadastro foi realizado pelo servico.
         Assert.assertNotEquals(senhaPura, cadastrado.getSenha());
         Assert.assertEquals(Util.md5(senhaPura), cadastrado.getSenha());
     }
@@ -99,7 +93,6 @@ public class UsuarioControllerTest {
         });
 
         Assert.assertTrue(excecao.getCause() instanceof EmailExistsException);
-        // o segundo cadastro nao foi gravado: o e-mail continua pertencendo ao primeiro usuario
         Assert.assertEquals(primeiroLogin, this.usuarioRepository.findByEmail(email).getUser());
     }
 
